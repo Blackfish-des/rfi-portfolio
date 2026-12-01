@@ -175,9 +175,73 @@ export type Database = {
           },
         ]
       }
+      method_level_requests: {
+        Row: {
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string | null
+          evidence_entry_ids: string[]
+          id: string
+          level: number
+          method_id: string
+          note: string
+          status: string
+          student_id: string
+        }
+        Insert: {
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          evidence_entry_ids: string[]
+          id?: string
+          level: number
+          method_id: string
+          note: string
+          status?: string
+          student_id: string
+        }
+        Update: {
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          evidence_entry_ids?: string[]
+          id?: string
+          level?: number
+          method_id?: string
+          note?: string
+          status?: string
+          student_id?: string
+        }
+        Relationships: []
+      }
+      method_levels: {
+        Row: {
+          level: number
+          method_id: string
+          student_id: string
+          updated_at: string
+        }
+        Insert: {
+          level: number
+          method_id: string
+          student_id: string
+          updated_at?: string
+        }
+        Update: {
+          level?: number
+          method_id?: string
+          student_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       methods: {
         Row: {
           airtable_id: string | null
+          categories: string[]
           category: string
           contributor: string | null
           created_at: string
@@ -195,6 +259,7 @@ export type Database = {
         }
         Insert: {
           airtable_id?: string | null
+          categories?: string[]
           category: string
           contributor?: string | null
           created_at?: string
@@ -212,6 +277,7 @@ export type Database = {
         }
         Update: {
           airtable_id?: string | null
+          categories?: string[]
           category?: string
           contributor?: string | null
           created_at?: string
@@ -267,6 +333,12 @@ export type Database = {
           },
         ]
       }
+      staff: {
+        Row: { auth_user_id: string; created_at: string; name: string }
+        Insert: { auth_user_id: string; created_at?: string; name: string }
+        Update: { auth_user_id?: string; created_at?: string; name?: string }
+        Relationships: []
+      }
       students: {
         Row: {
           auth_user_id: string
@@ -299,6 +371,46 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      decide_method_level_request: {
+        Args: { p_request_id: string; p_confirm: boolean; p_note: string | null }
+        Returns: undefined
+      }
+      get_method_level_evidence: {
+        Args: { p_request_id: string }
+        Returns: {
+          entry_id: string
+          title: string
+          entry_date: string
+          content: Json
+          adaptation_note: string | null
+        }[]
+      }
+      is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
+      list_pending_method_level_requests: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          student_name: string
+          method_title: string
+          current_level: number | null
+          level: number
+          note: string
+          evidence_count: number
+          created_at: string
+        }[]
+      }
+      request_method_level: {
+        Args: { p_method_id: string; p_level: number; p_note: string; p_entry_ids: string[] }
+        Returns: string
+      }
+      set_method_level: {
+        Args: { p_method_id: string; p_level: number | null }
+        Returns: undefined
+      }
+      withdraw_method_level_request: {
+        Args: { p_request_id: string }
+        Returns: undefined
+      }
       get_shared_portfolio: {
         Args: { share_token: string }
         Returns: Json

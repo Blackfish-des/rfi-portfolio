@@ -10,16 +10,23 @@ import {
   Briefcase,
   Settings,
   LogOut,
+  Wrench,
+  ClipboardCheck,
 } from "lucide-react";
 
 const nav = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/journal", label: "Journal", icon: BookOpen },
+  { href: "/toolkit", label: "Toolkit", icon: Wrench },
   { href: "/skills", label: "Skills", icon: Network },
   { href: "/portfolio", label: "Portfolio", icon: Briefcase },
 ];
 
-export default function NavBar({ studentName }: { studentName: string }) {
+const staffNav = [
+  { href: "/staff/reviews", label: "Reviews", icon: ClipboardCheck },
+];
+
+export default function NavBar({ studentName, isStaff = false }: { studentName: string; isStaff?: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -51,7 +58,7 @@ export default function NavBar({ studentName }: { studentName: string }) {
 
       {/* Navigation */}
       <div className="flex-1 px-3 py-4 space-y-0.5">
-        {nav.map(({ href, label, icon: Icon }) => {
+        {[...nav, ...(isStaff ? staffNav : [])].map(({ href, label, icon: Icon }) => {
           const active = pathname === href || pathname.startsWith(href + "/");
           return (
             <Link

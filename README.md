@@ -1,3 +1,30 @@
+# RFI Portfolio
+
+## Toolkit progress and method levels
+
+Students track their mastery of each Regenerative Futures Toolkit method on four levels:
+Encountered, Practised, Adapted and Led. They set Encountered and Practised themselves.
+For Adapted and Led they send a request with the journal entries that show it, and a
+staff member confirms it or explains what is missing. Staff see those entries only while
+the request is open.
+
+Setup:
+
+- Apply the migrations in `supabase/migrations` in order.
+- Set `SUPABASE_SERVICE_ROLE_KEY` on the server. The Toolkit sync (`POST /api/sync-methods`
+  with the `x-sync-secret` header) needs it, because signed-out callers have no table access.
+  Keep this key out of anything sent to the browser.
+- Add staff in the Supabase SQL editor:
+  `insert into public.staff (auth_user_id, name) values ('<auth user id>', '<name>');`
+
+Database tests run against an in-memory Postgres and never touch the live database:
+
+```bash
+npm i --no-save @electric-sql/pglite@0.2.17
+node supabase/tests/access-rules.test.mjs supabase/migrations/20261106003128_tighten_sharing_access.sql
+node supabase/tests/method-mastery.test.mjs
+```
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

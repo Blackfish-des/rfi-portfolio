@@ -7,6 +7,7 @@ export type Method = {
   airtable_id: string | null;
   title: string;
   category: string;
+  categories: string[];
   description: string | null;
   purpose: string | null;
   resource_url: string | null;
@@ -17,7 +18,7 @@ export async function getMethods(): Promise<Method[]> {
   const supabase = await createClient();
   const { data } = await supabase
     .from("methods")
-    .select("id, airtable_id, title, category, description, purpose, resource_url, skill_domain_ids")
+    .select("id, airtable_id, title, category, categories, description, purpose, resource_url, skill_domain_ids")
     .order("category")
     .order("title");
   return (data ?? []) as Method[];

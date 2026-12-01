@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import type { MethodTagInput } from "@/app/actions/journal";
 import type { Method } from "@/app/actions/methods";
+import { sortCategories } from "@/lib/toolkit";
 import { Search, X, ChevronDown, ChevronRight, ExternalLink, Plus } from "lucide-react";
 
 type Props = {
@@ -11,21 +12,6 @@ type Props = {
   library: Method[];
 };
 
-const CATEGORY_ORDER = [
-  "Relational Observation",
-  "Systems Thinking",
-  "Speculative Futures",
-  "Speculative Storytelling",
-  "Participatory Design",
-  "Collaborative Enquiry",
-  "Positionality Practice",
-  "Place-Based Engagement",
-  "Regenerative Design",
-  "Circular Design",
-  "The Regenerative Design Decision Evaluator",
-  "Policy & Governance",
-  "Interdisciplinary Practices",
-];
 
 export default function MethodTagPanel({ value, onChange, library }: Props) {
   const [search, setSearch] = useState("");
@@ -45,14 +31,17 @@ export default function MethodTagPanel({ value, onChange, library }: Props) {
         )
       : library;
 
-    const map = new Map<string, Method[]>();
-    for (const cat of CATEGORY_ORDER) map.set(cat, []);
+    // A method in two categories appears under both.
+    const byCategory = new Map<string, Method[]>();
     for (const m of filtered) {
-      if (!map.has(m.category)) map.set(m.category, []);
-      map.get(m.category)!.push(m);
+      const cats = m.categories?.length ? m.categories : [m.category];
+      for (const c of cats) {
+        if (!byCategory.has(c)) byCategory.set(c, []);
+        byCategory.get(c)!.push(m);
+      }
     }
-    // Remove empty categories
-    for (const [k, v] of map) if (v.length === 0) map.delete(k);
+    const map = new Map<string, Method[]>();
+    for (const c of sortCategories(byCategory.keys())) map.set(c, byCategory.get(c)!);
     return map;
   }, [library, search]);
 
