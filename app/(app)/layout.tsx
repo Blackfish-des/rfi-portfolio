@@ -8,14 +8,20 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/auth/login");
 
-  const [{ data: student }, { data: isStaff }] = await Promise.all([
-    supabase.from("students").select("name").eq("auth_user_id", user.id).single(),
+  const [{ data: student }, { data: guest }, { data: isStaff }] = await Promise.all([
+    supabase.from("students").select("name").eq("auth_user_id", user.id).maybeSingle(),
+    supabase.from("guests").select("name").eq("auth_user_id", user.id).maybeSingle(),
     supabase.rpc("is_staff"),
   ]);
 
   return (
     <div className="flex h-screen overflow-hidden">
-      <NavBar studentName={student?.name ?? user.email ?? "Student"} isStaff={isStaff === true} />
+      <NavBar
+        userName={student?.name ?? guest?.name ?? user.email ?? "Account"}
+        isStudent={!!student}
+        isGuest={!!guest}
+        isStaff={isStaff === true}
+      />
       <main className="flex-1 overflow-y-auto bg-gray-50">
         {children}
       </main>

@@ -19,6 +19,7 @@ export async function getMethods(): Promise<Method[]> {
   const { data } = await supabase
     .from("methods")
     .select("id, airtable_id, title, category, categories, description, purpose, resource_url, skill_domain_ids")
+    .eq("published", true)
     .order("category")
     .order("title");
   return (data ?? []) as Method[];

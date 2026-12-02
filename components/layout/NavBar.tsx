@@ -12,21 +12,41 @@ import {
   LogOut,
   Wrench,
   ClipboardCheck,
+  Library,
+  UserPlus,
 } from "lucide-react";
 
-const nav = [
+const studentNav = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/journal", label: "Journal", icon: BookOpen },
-  { href: "/toolkit", label: "Toolkit", icon: Wrench },
+  { href: "/library", label: "Library", icon: Library },
+  { href: "/toolkit", label: "My progress", icon: Wrench },
   { href: "/skills", label: "Skills", icon: Network },
   { href: "/portfolio", label: "Portfolio", icon: Briefcase },
 ];
 
-const staffNav = [
-  { href: "/staff/reviews", label: "Reviews", icon: ClipboardCheck },
+const libraryOnlyNav = [
+  { href: "/library", label: "Library", icon: Library },
 ];
 
-export default function NavBar({ studentName, isStaff = false }: { studentName: string; isStaff?: boolean }) {
+const staffNav = [
+  { href: "/staff/reviews", label: "Reviews", icon: ClipboardCheck },
+  { href: "/staff/guests", label: "Guests", icon: UserPlus },
+];
+
+export default function NavBar({
+  userName,
+  isStudent,
+  isGuest,
+  isStaff,
+}: {
+  userName: string;
+  isStudent: boolean;
+  isGuest: boolean;
+  isStaff: boolean;
+}) {
+  const items = [...(isStudent ? studentNav : libraryOnlyNav), ...(isStaff && !isGuest ? staffNav : [])];
+
   const pathname = usePathname();
   const router = useRouter();
 
@@ -58,7 +78,7 @@ export default function NavBar({ studentName, isStaff = false }: { studentName: 
 
       {/* Navigation */}
       <div className="flex-1 px-3 py-4 space-y-0.5">
-        {[...nav, ...(isStaff ? staffNav : [])].map(({ href, label, icon: Icon }) => {
+        {items.map(({ href, label, icon: Icon }) => {
           const active = pathname === href || pathname.startsWith(href + "/");
           return (
             <Link
@@ -80,8 +100,10 @@ export default function NavBar({ studentName, isStaff = false }: { studentName: 
       {/* Footer */}
       <div className="px-3 pb-4 space-y-0.5 border-t border-gray-100 pt-3">
         <div className="px-3 py-1.5">
-          <p className="text-xs font-medium text-gray-900 truncate">{studentName}</p>
+          <p className="text-xs font-medium text-gray-900 truncate">{userName}</p>
+          {isGuest && <p className="text-[10px] uppercase tracking-wide text-gray-400">Guest</p>}
         </div>
+        {isStudent && (
         <Link
           href="/settings"
           className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-100 transition-colors"
@@ -89,6 +111,7 @@ export default function NavBar({ studentName, isStaff = false }: { studentName: 
           <Settings size={15} />
           Settings
         </Link>
+        )}
         <button
           onClick={handleSignOut}
           className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-100 transition-colors text-left"

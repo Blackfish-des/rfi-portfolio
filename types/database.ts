@@ -128,6 +128,18 @@ export type Database = {
           },
         ]
       }
+      guest_invites: {
+        Row: { accepted_at: string | null; created_at: string; email: string; expires_at: string; invited_by: string | null; name: string }
+        Insert: { accepted_at?: string | null; created_at?: string; email: string; expires_at?: string; invited_by?: string | null; name: string }
+        Update: { accepted_at?: string | null; created_at?: string; email?: string; expires_at?: string; invited_by?: string | null; name?: string }
+        Relationships: []
+      }
+      guests: {
+        Row: { auth_user_id: string; created_at: string; email: string; invited_by: string | null; name: string }
+        Insert: { auth_user_id: string; created_at?: string; email: string; invited_by?: string | null; name: string }
+        Update: { auth_user_id?: string; created_at?: string; email?: string; invited_by?: string | null; name?: string }
+        Relationships: []
+      }
       journal_entries: {
         Row: {
           ai_use_notes: string | null
@@ -174,6 +186,39 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      method_categories: {
+        Row: {
+          active: boolean
+          airtable_id: string | null
+          description: string | null
+          id: string
+          image_path: string | null
+          image_source_id: string | null
+          name: string
+          synced_at: string | null
+        }
+        Insert: {
+          active?: boolean
+          airtable_id?: string | null
+          description?: string | null
+          id?: string
+          image_path?: string | null
+          image_source_id?: string | null
+          name: string
+          synced_at?: string | null
+        }
+        Update: {
+          active?: boolean
+          airtable_id?: string | null
+          description?: string | null
+          id?: string
+          image_path?: string | null
+          image_source_id?: string | null
+          name?: string
+          synced_at?: string | null
+        }
+        Relationships: []
       }
       method_level_requests: {
         Row: {
@@ -248,6 +293,13 @@ export type Database = {
           description: string | null
           document_url: string | null
           id: string
+          contributor_names: string[]
+          document_paths: string[]
+          image_path: string | null
+          image_source_id: string | null
+          published: boolean
+          suggested_use: string | null
+          summary: string | null
           purpose: string | null
           resource_url: string | null
           review_status: string
@@ -266,6 +318,13 @@ export type Database = {
           description?: string | null
           document_url?: string | null
           id?: string
+          contributor_names?: string[]
+          document_paths?: string[]
+          image_path?: string | null
+          image_source_id?: string | null
+          published?: boolean
+          suggested_use?: string | null
+          summary?: string | null
           purpose?: string | null
           resource_url?: string | null
           review_status?: string
@@ -284,6 +343,13 @@ export type Database = {
           description?: string | null
           document_url?: string | null
           id?: string
+          contributor_names?: string[]
+          document_paths?: string[]
+          image_path?: string | null
+          image_source_id?: string | null
+          published?: boolean
+          suggested_use?: string | null
+          summary?: string | null
           purpose?: string | null
           resource_url?: string | null
           review_status?: string
@@ -385,6 +451,8 @@ export type Database = {
           adaptation_note: string | null
         }[]
       }
+      invite_guest: { Args: { p_email: string; p_name: string }; Returns: undefined }
+      is_guest: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
       list_pending_method_level_requests: {
         Args: Record<PropertyKey, never>

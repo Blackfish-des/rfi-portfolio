@@ -8,12 +8,29 @@ For Adapted and Led they send a request with the journal entries that show it, a
 staff member confirms it or explains what is missing. Staff see those entries only while
 the request is open.
 
+## Toolkit library and guests
+
+The library lives inside the portfolio. Students, staff and invited guests sign
+in once and browse the Regenerative Futures Toolkit at `/library`. Guests see the
+library only, never student work. Staff invite guests at `/staff/guests`.
+
+While Airtable and the portfolio run side by side, Airtable is the master copy of
+method content. `POST /api/sync-methods` mirrors it here (read only, nothing is sent
+to Airtable), copies images and documents into private storage so links don't expire,
+and hides methods deleted in Airtable.
+
 Setup:
 
-- Apply the migrations in `supabase/migrations` in order.
-- Set `SUPABASE_SERVICE_ROLE_KEY` on the server. The Toolkit sync (`POST /api/sync-methods`
-  with the `x-sync-secret` header) needs it, because signed-out callers have no table access.
-  Keep this key out of anything sent to the browser.
+- Apply the migrations in `supabase/migrations` in order. The library migration checks
+  that the sign-up trigger is called `on_auth_user_created` and stops if it isn't.
+- If the live database has an older select rule on `methods` that lets every signed-in
+  user read all rows, drop it so unpublished methods stay hidden.
+- Server settings: `SUPABASE_SERVICE_ROLE_KEY` (sync and guest invitations; never send
+  it to the browser), `SYNC_SECRET`, `AIRTABLE_PAT`, `AIRTABLE_BASE_ID`,
+  `AIRTABLE_METHODS_TABLE_ID`, optionally `AIRTABLE_CATEGORIES_TABLE_ID` (defaults to
+  "Categories"), and `NEXT_PUBLIC_BASE_URL`.
+- In Supabase Auth, set the "Invite user" email template link to
+  `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=invite&next=/auth/reset-password`
 - Add staff in the Supabase SQL editor:
   `insert into public.staff (auth_user_id, name) values ('<auth user id>', '<name>');`
 
@@ -23,6 +40,7 @@ Database tests run against an in-memory Postgres and never touch the live databa
 npm i --no-save @electric-sql/pglite@0.2.17
 node supabase/tests/access-rules.test.mjs supabase/migrations/20261106003128_tighten_sharing_access.sql
 node supabase/tests/method-mastery.test.mjs
+node supabase/tests/library-guests.test.mjs
 ```
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).

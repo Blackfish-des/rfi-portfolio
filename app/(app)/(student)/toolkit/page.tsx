@@ -18,6 +18,7 @@ export default async function ToolkitPage() {
   const [{ data: methods }, { data: levels }, { data: requests }, { data: entries }] = await Promise.all([
     supabase.from("methods")
       .select("id, title, category, categories, description, purpose, resource_url")
+      .eq("published", true)
       .order("title"),
     supabase.from("method_levels").select("method_id, level"),
     supabase.from("method_level_requests")
