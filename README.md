@@ -8,6 +8,11 @@ For Adapted and Led they send a request with the journal entries that show it, a
 staff member confirms it or explains what is missing. Staff see those entries only while
 the request is open.
 
+## Putting work forward for assessment
+
+At `/assessment` a student picks journal entries for one course and says what they show.
+Staff read a copy at `/staff/assessment` and send feedback. Students can withdraw until then.
+
 ## Toolkit library and guests
 
 Access is by invitation only; nobody signs themselves up. Staff invite RFI students
@@ -27,8 +32,6 @@ Setup:
 
 - Apply the migrations in `supabase/migrations` in order. The library migration checks
   that the sign-up trigger is called `on_auth_user_created` and stops if it isn't.
-- If the live database has an older select rule on `methods` that lets every signed-in
-  user read all rows, drop it so unpublished methods stay hidden.
 - Server settings: `SUPABASE_SERVICE_ROLE_KEY` (sync and guest invitations; never send
   it to the browser), `SYNC_SECRET`, `AIRTABLE_PAT`, `AIRTABLE_BASE_ID`,
   `AIRTABLE_METHODS_TABLE_ID`, optionally `AIRTABLE_CATEGORIES_TABLE_ID` (defaults to
@@ -46,6 +49,7 @@ npm i --no-save @electric-sql/pglite@0.2.17
 node supabase/tests/access-rules.test.mjs supabase/migrations/20261106003128_tighten_sharing_access.sql
 node supabase/tests/method-mastery.test.mjs
 node supabase/tests/library-access.test.mjs
+node supabase/tests/assessment-submissions.test.mjs
 ```
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).

@@ -14,6 +14,7 @@ import {
   ClipboardCheck,
   Library,
   UserPlus,
+  FileCheck,
 } from "lucide-react";
 
 const studentNav = [
@@ -23,6 +24,7 @@ const studentNav = [
   { href: "/toolkit", label: "My progress", icon: Wrench },
   { href: "/skills", label: "Skills", icon: Network },
   { href: "/portfolio", label: "Portfolio", icon: Briefcase },
+  { href: "/assessment", label: "Assessment", icon: FileCheck },
 ];
 
 const libraryOnlyNav = [
@@ -30,6 +32,7 @@ const libraryOnlyNav = [
 ];
 
 const staffNav = [
+  { href: "/staff/assessment", label: "Assess work", icon: FileCheck },
   { href: "/staff/reviews", label: "Reviews", icon: ClipboardCheck },
   { href: "/staff/people", label: "People", icon: UserPlus },
 ];

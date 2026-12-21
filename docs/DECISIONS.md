@@ -5,6 +5,20 @@ when a decision changes.
 
 ## December 2026
 
+### Working defaults, to be confirmed
+
+- **Submissions are a copy.** Submitting for assessment copies the chosen
+  entries, with their skills, methods and AI use notes. Later edits don't
+  change what staff assess.
+- **Staff keep access after feedback.** Unlike method level evidence, submitted
+  work stays readable by staff once they respond. Withdrawing before then
+  removes it from staff view.
+- **Feedback only, no grade or outcome.** That waits for the per-course settings.
+- **Any staff member can respond** to any submission.
+- **Course is typed as text,** as in the journal, until courses are set up here.
+
+### Agreed
+
 - **One staff role.** Course convenors are the same people as staff. Staff
   invite students and guests, confirm Adapted and Led method levels, and will
   set capstone settings per course. There is no separate convenor role.

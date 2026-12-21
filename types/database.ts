@@ -220,6 +220,86 @@ export type Database = {
         }
         Relationships: []
       }
+      submission_entries: {
+        Row: {
+          ai_use_notes: string | null
+          content: Json
+          entry_date: string
+          entry_id: string | null
+          methods: Json
+          position: number
+          skills: Json
+          submission_id: string
+          title: string
+        }
+        Insert: {
+          ai_use_notes?: string | null
+          content: Json
+          entry_date: string
+          entry_id?: string | null
+          methods?: Json
+          position: number
+          skills?: Json
+          submission_id: string
+          title: string
+        }
+        Update: {
+          ai_use_notes?: string | null
+          content?: Json
+          entry_date?: string
+          entry_id?: string | null
+          methods?: Json
+          position?: number
+          skills?: Json
+          submission_id?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "submission_entries_submission_id_fkey"
+            columns: ["submission_id"]
+            isOneToOne: false
+            referencedRelation: "submissions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      submissions: {
+        Row: {
+          course_title: string
+          feedback: string | null
+          id: string
+          responded_at: string | null
+          responded_by: string | null
+          statement: string
+          status: string
+          student_id: string
+          submitted_at: string
+        }
+        Insert: {
+          course_title: string
+          feedback?: string | null
+          id?: string
+          responded_at?: string | null
+          responded_by?: string | null
+          statement: string
+          status?: string
+          student_id: string
+          submitted_at?: string
+        }
+        Update: {
+          course_title?: string
+          feedback?: string | null
+          id?: string
+          responded_at?: string | null
+          responded_by?: string | null
+          statement?: string
+          status?: string
+          student_id?: string
+          submitted_at?: string
+        }
+        Relationships: []
+      }
       method_level_requests: {
         Row: {
           created_at: string
@@ -437,6 +517,27 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      list_submissions: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          student_name: string
+          course_title: string
+          status: string
+          entry_count: number
+          submitted_at: string
+          responded_at: string | null
+        }[]
+      }
+      respond_to_submission: {
+        Args: { p_submission_id: string; p_feedback: string }
+        Returns: undefined
+      }
+      submit_for_assessment: {
+        Args: { p_course_title: string; p_statement: string; p_entry_ids: string[] }
+        Returns: string
+      }
+      withdraw_submission: { Args: { p_submission_id: string }; Returns: undefined }
       decide_method_level_request: {
         Args: { p_request_id: string; p_confirm: boolean; p_note: string | null }
         Returns: undefined
