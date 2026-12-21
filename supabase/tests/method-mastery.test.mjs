@@ -7,7 +7,7 @@ import { freshDb, applyMigrations, harness } from './helpers.mjs';
 
 const MIGRATIONS = [
   'supabase/migrations/20261106003128_tighten_sharing_access.sql',
-  'supabase/migrations/20261202000000_method_mastery.sql',
+  'supabase/migrations/20261221013537_method_mastery.sql',
 ];
 const A = '11111111-1111-1111-1111-111111111111'; // student
 const B = '22222222-2222-2222-2222-222222222222'; // another student

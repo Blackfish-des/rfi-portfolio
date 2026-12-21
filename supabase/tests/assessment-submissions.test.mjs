@@ -21,8 +21,8 @@ insert into auth.users values ('${A}','a@x.org'),('${B}','b@x.org'),('${STAFF}',
 `);
 await applyMigrations(db, [
   'supabase/migrations/20261106003128_tighten_sharing_access.sql',
-  'supabase/migrations/20261202000000_method_mastery.sql',
-  'supabase/migrations/20261202000100_toolkit_library.sql',
+  'supabase/migrations/20261221013537_method_mastery.sql',
+  'supabase/migrations/20261221013637_toolkit_library.sql',
 ]);
 await db.exec(`
 delete from public.portfolios where student_id in (select id from public.students where auth_user_id='${STAFF}');
@@ -48,8 +48,8 @@ let gap = false; try { await db.query(selfInsert(NOBODY)); gap = true; } catch {
 check('before: uninvited account could make itself a student', gap);
 
 await applyMigrations(db, [
-  'supabase/migrations/20261221000000_close_invitation_gaps.sql',
-  'supabase/migrations/20261221000100_assessment_submissions.sql',
+  'supabase/migrations/20261221013754_close_invitation_gaps.sql',
+  'supabase/migrations/20261221013817_assessment_submissions.sql',
 ]);
 let r;
 for (const [n, u] of [['uninvited account', NOBODY], ['guest', GUEST]]) {

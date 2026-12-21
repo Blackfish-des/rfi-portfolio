@@ -17,8 +17,8 @@ insert into public.journal_entries(portfolio_id,title) select p.id,'Student entr
 `);
 await applyMigrations(db, [
   'supabase/migrations/20261106003128_tighten_sharing_access.sql',
-  'supabase/migrations/20261202000000_method_mastery.sql',
-  'supabase/migrations/20261202000100_toolkit_library.sql',
+  'supabase/migrations/20261221013537_method_mastery.sql',
+  'supabase/migrations/20261221013637_toolkit_library.sql',
 ]);
 // The live database may have an older rule letting signed-in users read every
 // method. The README says to drop it; this test checks the result once it is.
