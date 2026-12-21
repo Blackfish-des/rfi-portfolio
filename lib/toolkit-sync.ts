@@ -20,7 +20,7 @@ export const CATEGORY_DOMAINS: Record<string, string[]> = {
   "The Regenerative Design Decision Evaluator": ["design", "economics"],
   "Speculative Storytelling":                   ["creative", "earth-systems"],
   "Interdisciplinary Practices":                ["earth-systems", "leadership"],
-  "Collective Noticing":                        [],
+  "Collective Noticing":                        ["indigenous"],
 };
 
 /** Text from a plain, lookup, rollup or AI field. */

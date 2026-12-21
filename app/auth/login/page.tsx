@@ -88,9 +88,9 @@ export default function LoginPage() {
           </form>
 
           <p className="text-sm text-center text-gray-500 mt-6">
-            Don&apos;t have an account?{" "}
+            No account yet?{" "}
             <Link href="/auth/signup" className="text-[#000054] font-medium hover:underline">
-              Sign up
+              Access is by invitation
             </Link>
           </p>
         </div>

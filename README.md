@@ -10,9 +10,13 @@ the request is open.
 
 ## Toolkit library and guests
 
-The library lives inside the portfolio. Students, staff and invited guests sign
-in once and browse the Regenerative Futures Toolkit at `/library`. Guests see the
-library only, never student work. Staff invite guests at `/staff/guests`.
+Access is by invitation only; nobody signs themselves up. Staff invite RFI students
+and guests at `/staff/people`. Students get a portfolio and the library. Guests get the
+library only and never see student work. An account created without an invitation
+has no access. Existing students keep theirs.
+
+The library lives inside the portfolio. Students, staff and guests sign in once and
+browse the Regenerative Futures Toolkit at `/library`. Unreviewed methods are shown.
 
 While Airtable and the portfolio run side by side, Airtable is the master copy of
 method content. `POST /api/sync-methods` mirrors it here (read only, nothing is sent
@@ -29,6 +33,7 @@ Setup:
   it to the browser), `SYNC_SECRET`, `AIRTABLE_PAT`, `AIRTABLE_BASE_ID`,
   `AIRTABLE_METHODS_TABLE_ID`, optionally `AIRTABLE_CATEGORIES_TABLE_ID` (defaults to
   "Categories"), and `NEXT_PUBLIC_BASE_URL`.
+- In Supabase Auth, turn off "Allow new users to sign up". Invitations still work.
 - In Supabase Auth, set the "Invite user" email template link to
   `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=invite&next=/auth/reset-password`
 - Add staff in the Supabase SQL editor:
@@ -40,7 +45,7 @@ Database tests run against an in-memory Postgres and never touch the live databa
 npm i --no-save @electric-sql/pglite@0.2.17
 node supabase/tests/access-rules.test.mjs supabase/migrations/20261106003128_tighten_sharing_access.sql
 node supabase/tests/method-mastery.test.mjs
-node supabase/tests/library-guests.test.mjs
+node supabase/tests/library-access.test.mjs
 ```
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).

@@ -16,12 +16,6 @@ export default function LandingPage() {
           >
             Sign in
           </Link>
-          <Link
-            href="/auth/signup"
-            className="text-sm bg-[#E3001B] text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors"
-          >
-            Get started
-          </Link>
         </div>
       </header>
 
@@ -41,16 +35,16 @@ export default function LandingPage() {
           </p>
           <div className="flex items-center justify-center gap-4">
             <Link
-              href="/auth/signup"
+              href="/auth/login"
               className="bg-[#E3001B] text-white px-6 py-3 rounded-lg font-medium hover:bg-red-700 transition-colors"
             >
-              Start your portfolio
+              Sign in
             </Link>
             <Link
-              href="/auth/login"
+              href="/auth/signup"
               className="text-[#000054] px-6 py-3 rounded-lg font-medium border border-gray-200 hover:border-gray-300 transition-colors"
             >
-              Sign in
+              How to get access
             </Link>
           </div>
         </div>

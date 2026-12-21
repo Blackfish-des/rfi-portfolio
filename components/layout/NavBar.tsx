@@ -31,7 +31,7 @@ const libraryOnlyNav = [
 
 const staffNav = [
   { href: "/staff/reviews", label: "Reviews", icon: ClipboardCheck },
-  { href: "/staff/guests", label: "Guests", icon: UserPlus },
+  { href: "/staff/people", label: "People", icon: UserPlus },
 ];
 
 export default function NavBar({

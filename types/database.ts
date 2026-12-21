@@ -128,16 +128,16 @@ export type Database = {
           },
         ]
       }
-      guest_invites: {
-        Row: { accepted_at: string | null; created_at: string; email: string; expires_at: string; invited_by: string | null; name: string }
-        Insert: { accepted_at?: string | null; created_at?: string; email: string; expires_at?: string; invited_by?: string | null; name: string }
-        Update: { accepted_at?: string | null; created_at?: string; email?: string; expires_at?: string; invited_by?: string | null; name?: string }
-        Relationships: []
-      }
       guests: {
         Row: { auth_user_id: string; created_at: string; email: string; invited_by: string | null; name: string }
         Insert: { auth_user_id: string; created_at?: string; email: string; invited_by?: string | null; name: string }
         Update: { auth_user_id?: string; created_at?: string; email?: string; invited_by?: string | null; name?: string }
+        Relationships: []
+      }
+      invites: {
+        Row: { accepted_at: string | null; created_at: string; email: string; expires_at: string; invited_by: string | null; name: string; role: string }
+        Insert: { accepted_at?: string | null; created_at?: string; email: string; expires_at?: string; invited_by?: string | null; name: string; role: string }
+        Update: { accepted_at?: string | null; created_at?: string; email?: string; expires_at?: string; invited_by?: string | null; name?: string; role?: string }
         Relationships: []
       }
       journal_entries: {
@@ -451,7 +451,7 @@ export type Database = {
           adaptation_note: string | null
         }[]
       }
-      invite_guest: { Args: { p_email: string; p_name: string }; Returns: undefined }
+      invite_person: { Args: { p_email: string; p_name: string; p_role: string }; Returns: undefined }
       is_guest: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
       list_pending_method_level_requests: {

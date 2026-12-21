@@ -15,7 +15,7 @@ export default async function DashboardPage() {
     .eq("auth_user_id", user.id)
     .single();
 
-  if (!student) redirect("/auth/signup");
+  if (!student) redirect("/library");
 
   const { data: portfolio } = await supabase
     .from("portfolios")
